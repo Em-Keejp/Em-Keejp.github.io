@@ -1,3 +1,6 @@
+//効果音宣言
+const buttonPush  = new Audio('/SE/ボタン押下.wav');
+
 //関数部-------------------------------------------------------------------------------
 //表を自動で作る関数(音楽版)
 function createMusic(composer,music,vocal,filenumber){
@@ -161,6 +164,7 @@ const li_tool=[
     createTopics("tool","TurboWarpリンクコンバータ","./-Tool/TW_Converter/index.html"),
     createTopics("tool","MKボールころころ　アクセス帳","./-Tool/Acces_Center/index.html"),
     createTopics("tool","IMS便利ツール集","./-Tool/IMS_Tools/index.html"),
+    createTopics("tool","保管庫式Webタイマー","./-Tool/Web_Timer/index.html"),
     createTopics("tool","その他",""),
 ];
 
@@ -506,6 +510,10 @@ const topicHeader = document.getElementById("topicHeader");
     }
 
     toggle.addEventListener("click",()=>{
+        
+            buttonPush.currentTime = 0;
+            buttonPush.play();
+                
             console.log("トグルが押された。");
             main.classList.toggle("main_close");
             toggle.classList.toggle("close");
@@ -531,8 +539,7 @@ const topicHeader = document.getElementById("topicHeader");
     //全トグル閉じボタン  allToggleCloseButton---------------------------------------------------------------------------
     const allToggleCloseButton = document.querySelector(".allToggleCloseButton");
         if(allToggleCloseButton){
-            allToggleCloseButton.addEventListener("click",() =>{
-            
+            allToggleCloseButton.addEventListener("click",() =>{    
                 document.querySelectorAll(".toggle").forEach(toggle => {
                     if(toggle.classList.contains("open")){
                         toggle.classList.toggle("close");
@@ -569,6 +576,10 @@ const topicHeader = document.getElementById("topicHeader");
         }
 
         gtoggle.addEventListener("click",()=>{
+            
+            buttonPush.currentTime = 0;
+            buttonPush.play();
+                
             main.classList.toggle("main_close");
             gtoggle.classList.toggle("gclose");
             gtoggle.classList.toggle("gopen");
@@ -640,6 +651,16 @@ const topicHeader = document.getElementById("topicHeader");
             preName = url.getAttribute("name");
         }
         url.innerHTML=`<a href="${url.textContent}" target="_blank" rel="noopener noreferrer">${preName}</a>`
+    });
+
+    //全ボタンの共通動作(効果音)
+    document.querySelectorAll("button").forEach(button => {
+        button.addEventListener("mousedown",()=>{
+            if(!button.classList.contains("pushException")){
+                buttonPush.currentTime = 0;
+                buttonPush.play();
+            }
+        })
     });
 
     

@@ -168,6 +168,21 @@ const li_allPerfectHistory=[
     createAllPerfectHistoryList(20261115,"Easy  ",5 ,"空に免じて"),
     createAllPerfectHistoryList(20261116,"Easy  ",5 ,"プレデター","この譜面、Lv5なのに最後に終点フリックがあった...まじか..."),
     createAllPerfectHistoryList(20261118,"Easy  ",8 ,"ラビットホール","プロセカを期に初めてこの曲聴いたが、思ったよりロックな音が鳴ってたなーって印象。歌詞は知らない方が良さそうだ..."),
+    createAllPerfectHistoryList(20261120,"Easy  ",8 ,"エターナルアリア",),
+    createAllPerfectHistoryList(20261120,"Easy  ",8 ,"ローリンガール","ついに同じ楽曲レベルで3連続APしてしまった...(過去にLv9の3連続APもあった。)"),
+    createAllPerfectHistoryList(20261122,"Easy  ",8 ,"このまんまでいこう","そしてLv8を4連続APと...　記録更新だね！"),
+    createAllPerfectHistoryList(20261122,"Normal",13,"空想フォレスト","しかしその記録はすぐNormalによって途絶えることとなった。"),
+    createAllPerfectHistoryList(20261123,"Normal",12,"カレシのジュード"),
+    createAllPerfectHistoryList(20261123,"Normal",13,"徳川カプヌ―ドル禁止令"),
+    createAllPerfectHistoryList(20261123,"Easy  ",9 ,"アンハッピーリフレイン"),
+    createAllPerfectHistoryList(20261123,"Normal",12,"陽だまりのセツナ","Normalのくせしてまあまあ物量あった気がする。"),
+    createAllPerfectHistoryList(20261123,"Normal",12,"このまんまでいこう","今日はAPが5つも出た。絶好調★"),
+    createAllPerfectHistoryList(20261124,"Easy  ",7 ,"ワールズエンド・ダンスホール"),
+    createAllPerfectHistoryList(20261125,"Normal",11,"Just Be Friends"),
+    createAllPerfectHistoryList(20261125,"Easy  ",9 ,"アディショナルメモリー"),
+    createAllPerfectHistoryList(20261126,"Normal",13,"Snow Fairy Story"),
+    createAllPerfectHistoryList(20261127,"Easy  ",7 ,"みくみくにしてあげる♪【してやんよ】"),
+    createAllPerfectHistoryList(20261129,"Easy  ",6 ,"いますぐ輪廻","Lv6の密度じゃなかった気がするのだが...気のせいか。"),
                     ];
 
 
