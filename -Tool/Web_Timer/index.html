@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>保管庫式Webタイマー</title>
+    <link rel="stylesheet" href="../../base.css">
+    <link rel="stylesheet" href="./base.css">
+</head>
+<body id="allArea" class="reloadWait">
+
+
+  <div id="topicHeader"></div>
+
+  <h2>Webタイマー</h2>
+
+
+  <p>タイマー、アラーム、そしてストップウォッチの3機能が使えます！<lo>(今はまだストップウォッチだけ)</lo></p>
+  <div class="episode"><h3 class="toggle close">タイマー</h3><div class="main">
+  </div></div>
+
+
+
+  <div class="episode"><h3 class="toggle close">アラーム</h3><div class="main">
+  </div></div>
+
+
+
+  <div class="episode"><h3 class="toggle close">ストップウォッチ</h3><div class="main">
+
+    <div id="stopWatch">
+
+      <div id="stopWatch_main">
+        <div id="stopWatch_timerBox">
+          <div id="stopWatch_timer">
+          </div>  
+        </div>
+        <div id="stopWatch_buttons">
+          <button class="pushException" id="stopWatch_startstop">START</button>
+          <button class="pushException" id="stopWatch_lap">LAP</button>
+          <button class="pushException" id="stopWatch_reset">RESET</button>
+        </div>
+      </div>
+      
+      <div id="stopWatch_lapScreen">
+        <div id="stopWatch_lapPanel">
+          <div id="stopWatch_lapListHead">LAP RECORD</div>
+          <div id="stopWatch_lapListBox">
+            <table border="1" id="stopWatch_lapList">
+              <colgroup>
+                <col style="width: 15%;">
+                <col style="width: 50%;">
+                <col style="width: 35%;">
+              </colgroup>
+            </table>
+          </div>
+          <div id="stopWatch_NumOfLaps"></div>
+          <button class="pushException" id="stopWatch_lapDelete">ALL DELETE</button>
+        </div>
+
+        <div id="stopWatch_lapConfig">
+          <div id="stopWatch_lapConfigHead"></div>
+          <div id="stopWatch_lapConfigMain">
+            <h3>タイミングの設定</h3>
+            <label><input type="checkbox" id="stopWatch_lapConfig_SR" checked>STOPしたときに記録</label><br>
+            <label><input type="checkbox" id="stopWatch_lapConfig_LR" checked>LAPしたときに記録</label><br>
+            <label><input type="checkbox" id="stopWatch_lapConfig_RR" checked>RESETしたときに記録</label><br>
+            <h3>表示の設定</h3>
+            <label><input type="checkbox" id="stopWatch_lapConfig_SS"        >STOPの記録を表示</label><br>
+            <label><input type="checkbox" id="stopWatch_lapConfig_LS" checked>LAPの記録を表示</label><br>
+            <label><input type="checkbox" id="stopWatch_lapConfig_RS"        >RESETの記録を表示</label><br>　
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div></div>
+  
+
+  <h2>これを作った理由</h2>
+  <p>
+    MKがなんとなく作業のお供に、「煩わしい広告なしで使える簡単タイマー」があればいいなーと思って作った模様。<br>
+    ちなみに半割以上は大体はChatGPT生成を手掛かりにして作ったようだ。あまり機能面は充実してないけど、役に立つと嬉しいとのこと。<br>
+    また、最近保管庫拡張が同じようなテキスト拡張ばかりになってマンネリ化していたため、新たな刺激を求めに開発に挑んだという経緯もあるそうだ。<br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    これ、スマホのタイマー使った方が良くないか？
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="teller MK">
+      た、確かにいいいい！！<br>
+      <br>
+      と言うとでも思ったか？　スマホをわざわざ開いてタイマー使うの面倒なことが多くてだな...！<br>
+      PCからブックマークするだけでひとっ飛びできるタイマーサイトは需要があると思うぞ！<br>
+      <br>
+      <br>
+      <br>
+      え、それなら既存のどこかの誰かが作ったやつ使えって？<br>
+      ノンノンノン、自分で作ってみたいから作るのさ。そこはただの好奇心ってもんよ。<br>
+      <br>
+      なに、だとしたらChatGPTなんか頼らず自分で勉強して作れって？<br>
+      く、くそおおおおおお　<lo>(爆死)</lo>
+    </div>
+    <div class="teller n">
+      その程度で爆散するとは、MKのレスバ耐性はおそらく10%ほどだな。<br>
+      まあ日頃からMKはそんなピリピリした環境に身を置かないようにしているみたいですが...
+    </div>
+  </p>
+
+ 
+
+
+
+  
+
+
+
+
+
+
+<p>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <div id="topicFooter"></div>
+</p>
+  <script src="./index.js"></script>
+  <script src="./stopWatch.js"></script> <!--Webタイマーの各種機能は別々のjsファイルに-->
+  <script src="../../index.js"></script>
+</body>
+<html>

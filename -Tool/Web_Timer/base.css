@@ -1,0 +1,212 @@
+/*ストップウォッチ*/
+
+#stopWatch {
+    width: clamp(400px , 90vw , 1120px);
+    margin: 0px auto;
+    padding: 25px;
+    text-align: center;
+
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* 左側 */
+#stopWatch_main {
+    flex: 1;
+    container-type: inline-size;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 右側全体 */
+#stopWatch_lapScreen {
+    flex: 1;
+    container-type: inline-size;
+    background: #ddedf3;
+    border-radius: 10px;
+    height: 380px;
+    display: flex;
+}
+
+/* 右側その1 */
+#stopWatch_lapPanel {
+    flex: 3;
+    container-type: inline-size;
+    padding: 10px;
+    
+    display: flex;
+    flex-direction: column;
+}
+
+/*右側その2*/
+#stopWatch_lapConfig {
+    flex: 2;
+    container-type: inline-size;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+#stopWatch_lapListBox{
+    background: #effbff;
+    border-radius: 10px;
+    padding: 5px;
+    flex: 8;
+    min-height: 10px;
+    margin-bottom: 10px;
+
+    overflow-y: scroll;
+}
+
+#stopWatch_lapList{
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border: none;
+    position: relative;
+
+    th,td {
+        border: none;
+        padding: 4px 0px;
+    }
+    tr {
+    position: relative;
+    }
+    tr::after {
+        content: "";
+        position: absolute;
+        bottom: 0px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #a9b6cd;
+        border-radius: 2px;
+    }
+    
+}
+
+#stopWatch_lapListHead{
+    flex: 1;
+    font-size: 12cqw;
+    font-weight: bold;
+    padding-bottom:10px;
+}
+
+#stopWatch_lapConfigHead{
+    flex: 1;
+    font-size: 12cqw;
+    font-weight: bold;
+    padding-bottom:10px;
+}
+
+#stopWatch_timerBox {
+    flex: 2;
+
+    margin-bottom: 25px;
+    background: #d8e8e0;
+    border-radius: 10px;
+    
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#stopWatch_timer {
+    font-size: 12cqw;
+    font-weight: 500;
+}
+
+#stopWatch_buttons {
+    display: grid;
+    gap: 10px;
+}
+
+#stopWatch_buttons button {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#stopWatch_startstop {
+    background: #25865D;
+}
+
+/*#stopWatch_stop {
+    background: #B84C4C;
+}*/
+
+#stopWatch_reset {
+    background: #39465B;
+}
+
+#stopWatch_lap {
+    background: #356CB5;
+}
+
+.stopWatch_lapList {
+    margin-top: 25px;
+    text-align: left;
+}
+
+#stopWatch_NumOfLaps{
+    flex: 1;
+    font-size: 5cqw;
+    display: inline-flex;
+    justify-content: center; /* 左右方向の中央揃え */
+    align-items: center;
+    font-weight: bold;
+    color:#7094c4;
+}
+
+#stopWatch_lapDelete{
+    flex: 1;
+    padding: 0px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: #444651;
+}
+
+#stopWatch_lapConfigMain{
+    flex: 9;
+    text-align: left;
+    font-size: 8cqw;
+    input[type="checkbox"] {
+        width: 8cqw;
+        height: 8cqw;
+        position: relative;
+        top: 1.25cqw;
+    }
+    h3{
+        font-size: 10cqw;
+    }
+}
+
+
+
+.stopWatch_lapAction_lap{
+    font-weight: bold;
+    color : #356CB5;
+}
+
+.stopWatch_lapAction_stop{
+    font-weight: bold;
+    color : #B84C4C;
+}
+
+.stopWatch_lapAction_reset{
+    font-weight: bold;
+    color : #39465B;
+}

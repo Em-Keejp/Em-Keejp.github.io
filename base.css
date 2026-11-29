@@ -49,6 +49,7 @@ h2::before{
 }
 h2{
     background :linear-gradient(#dddddd 0%);
+    white-space: nowrap;
 }
 h2::after{
     content:"　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
@@ -167,43 +168,39 @@ lo{ /*弱調(タグ)*/
 
 
 
+
+
 .game{
     color:#2222dd;
     font-weight:500;
 }
-
-
 
 .tool{
     color:#22aa22;
     font-weight:500;
 }
 
-
-
 .article{
     color:#dd7722;
     font-weight:500;
 }
-
-
 
 .tale{
     color:#cc2222;
     font-weight:500;
 }
 
-
 .links{
     color:#7722cc;
     font-weight:500;
 }
 
-
 .storagegame{
     color:#22ccdd;
     font-weight:500;
 }
+
+
 
 
 
@@ -214,13 +211,15 @@ button{
     background-color:#eeeeee;
     transition: filter 0.2s;
 }
-button:not(:disabled):hover{
-    transition-duration: 0.2s;
-    filter: brightness(1.2);
-}
-button:not(:disabled):active{
-    transition-duration: 0.05s;
-    filter: brightness(0.9);
+button:not(:disabled):not(.deprecated){
+    &:hover{
+        transition-duration: 0.2s;
+        filter: brightness(1.2);
+    }
+    &:active{
+        transition-duration: 0.05s;
+        filter: brightness(0.9);
+    }
 }
 
 
@@ -319,9 +318,6 @@ table.Deco_A{
 
 
 /*トグル機構用 toggle*/
-.toggle{
-    white-space: nowrap;
-}
 .close::before{
     content:"■";
     color:#cc4444;
