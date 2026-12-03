@@ -183,6 +183,12 @@ const li_allPerfectHistory=[
     createAllPerfectHistoryList(20261126,"Normal",13,"Snow Fairy Story"),
     createAllPerfectHistoryList(20261127,"Easy  ",7 ,"みくみくにしてあげる♪【してやんよ】"),
     createAllPerfectHistoryList(20261129,"Easy  ",6 ,"いますぐ輪廻","Lv6の密度じゃなかった気がするのだが...気のせいか。"),
+    createAllPerfectHistoryList(20261129,"Normal",14,"アイ"),
+    createAllPerfectHistoryList(20261129,"Easy  ",6 ,"Masquerade"),
+    createAllPerfectHistoryList(20261129,"Normal",13,"デロスサントス"),
+    createAllPerfectHistoryList(20261129,"Normal",12,"難聴系男子が倒せない"),
+    createAllPerfectHistoryList(20261202,"Hard  ",19,"キラー","久しぶりにHARD以上のAPが出た。"),
+    createAllPerfectHistoryList(20261202,"Normal",12,"ヘレディティ"),
                     ];
 
 
