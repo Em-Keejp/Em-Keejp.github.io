@@ -173,7 +173,7 @@ const li_allPerfectHistory=[
     createAllPerfectHistoryList(20261122,"Easy  ",8 ,"このまんまでいこう","そしてLv8を4連続APと...　記録更新だね！"),
     createAllPerfectHistoryList(20261122,"Normal",13,"空想フォレスト","しかしその記録はすぐNormalによって途絶えることとなった。"),
     createAllPerfectHistoryList(20261123,"Normal",12,"カレシのジュード"),
-    createAllPerfectHistoryList(20261123,"Normal",13,"徳川カプヌ―ドル禁止令"),
+    createAllPerfectHistoryList(20261123,"Normal",13,"徳川カップヌードル禁止令"),
     createAllPerfectHistoryList(20261123,"Easy  ",9 ,"アンハッピーリフレイン"),
     createAllPerfectHistoryList(20261123,"Normal",12,"陽だまりのセツナ","Normalのくせしてまあまあ物量あった気がする。"),
     createAllPerfectHistoryList(20261123,"Normal",12,"このまんまでいこう","今日はAPが5つも出た。絶好調★"),
@@ -189,6 +189,11 @@ const li_allPerfectHistory=[
     createAllPerfectHistoryList(20261129,"Normal",12,"難聴系男子が倒せない"),
     createAllPerfectHistoryList(20261202,"Hard  ",19,"キラー","久しぶりにHARD以上のAPが出た。"),
     createAllPerfectHistoryList(20261202,"Normal",12,"ヘレディティ"),
+    createAllPerfectHistoryList(20261203,"Normal",12,"ヒビカセ"),
+    createAllPerfectHistoryList(20261204,"Hard  ",18,"劣等上等"),
+    createAllPerfectHistoryList(20261204,"Hard  ",17,"ハナタバ"),
+    createAllPerfectHistoryList(20261206,"Normal",11,"星を探して♭♭","♭は音楽記号で「フラット」と読むが、この曲では僕は「フラ」と読むことにしてる。そっちの方が語感良いから。"),
+    createAllPerfectHistoryList(20261206,"Easy  ",5 ,"生きる"),
                     ];
 
 
