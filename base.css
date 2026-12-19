@@ -209,6 +209,7 @@ button{
     border-radius: 0.25rem; /*ボタンの丸み*/
     border-width: 0.125rem;
     background-color:#eeeeee;
+    border-style:solid;
     transition: filter 0.2s;
 }
 button:not(:disabled):not(.deprecated){

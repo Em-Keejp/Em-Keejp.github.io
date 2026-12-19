@@ -194,6 +194,13 @@ const li_allPerfectHistory=[
     createAllPerfectHistoryList(20261204,"Hard  ",17,"ハナタバ"),
     createAllPerfectHistoryList(20261206,"Normal",11,"星を探して♭♭","♭は音楽記号で「フラット」と読むが、この曲では僕は「フラ」と読むことにしてる。そっちの方が語感良いから。"),
     createAllPerfectHistoryList(20261206,"Easy  ",5 ,"生きる"),
+    createAllPerfectHistoryList(20261208,"Normal",13,"ラビットホール"),
+    createAllPerfectHistoryList(20261211,"Hard  ",19,"ラヴィ"),
+    createAllPerfectHistoryList(20261212,"Hard  ",16,"そこに在る、光。"),
+    createAllPerfectHistoryList(20261213,"Normal",13,"スーパーヒーロー"),
+    createAllPerfectHistoryList(20261215,"Hard  ",16,"ミューテーション"),
+    createAllPerfectHistoryList(20261216,"Hard  ",18,"Hello Builder"),
+    createAllPerfectHistoryList(20261216,"Hard  ",18,"レグルス (REMIX)","ここに来てHARDがAPラッシュ！　「うれしい」な！"),
                     ];
 
 

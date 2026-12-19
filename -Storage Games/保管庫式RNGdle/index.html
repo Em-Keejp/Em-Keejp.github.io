@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保管庫式RNGdle</title>
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="../../base.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+</head>
+<body id="allArea" class="reloadWait">
+
+  <div id="topicHeader"></div>
+
+  <div class="episode"><h3 class="toggle close">遊び方</h3><div class="main">
+
+    <h3>基本ルール</h3>
+<script type="text/plain" class="markdown">
+  下にある「ROLL!」ボタンを押して0~100,000,000のランダムな数字を引こう！　(0から1億まで)<br>
+  選ばれた数字によって役が成立し、ポイントゲット！　なお、ここでは、ポイントは「EP」<lo>(Energy Point)</lo>と呼ばれます。<br>
+  役ごとに獲得EPがあり、レアな役ほど獲得EPは増加します。<br>
+  ちなみに、1役成立したときに貰えるEPは `(100÷その役の成立率) を整数スケールで四捨五入した値` となってます。
+
+  例えば成立率90%の役が成立すれば、もらえるEPは `100÷0.9 =111.111... の四捨五入`で+111EPです。<br>
+
+  こういった役をたくさん成立させて高得点を狙おう！　まあ完全なる運ゲーだけどね！　
+  たまにとんでもない得点の役が成立するかも...？　<lo>(つまり役満...？)</lo>
+</script>
+
+      <h3>役について</h3>
+        ほぼ確実に成立するような役から、滅多に成立しないようなものまで、その種類はなんと250以上！<br>
+        最高レアリティのMYTHICはなんと成り立つパターンが1000種類以下なので、本当に超激レア。出会えたら冗談抜きですごい！<br>
+        君はコンプリート出来るかな？　ここだけのオリジナルの役もあれば、他サイトに導入されている物の逆輸入もあります。<br>
+        ちなみにプロセカが元ネタの役も少し混じってる。出会えたらラッキー！<br>
+        なお、役には「レアリティ」が存在していて、成立率によって以下のようにレアリティが決まります。<br>
+        <br>
+
+<table class="Deco_A">
+            <tr>
+                <td class="index">レアリティ</td><td class="index">成立率</td><td class="index">獲得EP</td>
+            </tr>
+            <tr>
+                <td class="RNG_common">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">COMMON</span>
+                    </div>
+                </td><td>100~50%</td><td class="RNG_EPfont">100 ~ 200</td>
+            </tr>
+            <tr>
+                <td class="RNG_nice">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">NICE</span>
+                    </div>
+                </td><td>50~30%</td><td class="RNG_EPfont">201 ~ 333</td>
+            </tr>
+            <tr>
+                <td class="RNG_good">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">GOOD</span>
+                    </div>
+                </td><td>30~15%</td><td class="RNG_EPfont">334 ~ 667</td>
+            </tr>
+            <tr>
+                <td class="RNG_uncommon">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">UNCOMMON</span>
+                    </div>
+                </td><td>15~7%</td><td class="RNG_EPfont">668 ~ 1,429</td>
+            </tr>
+            <tr>
+                <td class="RNG_rare">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">RARE</span>
+                    </div>
+                </td><td>7~3%</td><td class="RNG_EPfont">1,430 ~ 3,333</td>
+            </tr>
+            <tr>
+                <td class="RNG_great">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">GREAT</span>
+                    </div>
+                </td><td>3~1%</td><td class="RNG_EPfont">3,334 ~ 10,000</td>
+            </tr>
+            <tr>
+                <td class="RNG_excellent">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">EXCELLENT</span>
+                    </div>
+                </td><td>1~0.3%</td><td class="RNG_EPfont">10,001 ~ 33,333</td>
+            </tr>
+            <tr>
+                <td class="RNG_epic">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">EPIC</span>
+                    </div>
+                </td><td>0.3~0.06%</td><td class="RNG_EPfont">33,334 ~ 166,667</td>
+            </tr>
+            <tr>
+                <td class="RNG_anomaly">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">ANOMALY</span>
+                    </div>
+                </td><td>0.06~0.01%</td><td class="RNG_EPfont">166,668 ~ 1,000,000</td>
+            </tr>
+            <tr>
+                <td class="RNG_legendary">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">LEGENDARY</span>
+                    </div>
+                </td><td>0.01~0.001%</td><td class="RNG_EPfont">1,000,001 ~ 10,000,000</td>
+            </tr>
+            <tr>
+                <td class="RNG_mythic">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">MYTHIC</span>
+                    </div>
+                </td><td>0.001~0%</td><td class="RNG_EPfont">10,000,001 ~ 10,000,000,100</td>
+            </tr>
+</table>
+<br>
+※境界の場合、レアリティはより低い方になります。
+
+
+<h3>数字のレアリティについて</h3>
+  1回rollすると、ランダムに数字が決まり、それに付いた役の数やレア度に応じて合計EPが決まります。<br>
+  合計EPに応じて順位付けがなされ、その順位によってレアリティが決まります。なお順位付けはまともにやると多分サイトがもたないのでアバウトにやっています。<br>
+  役のレアリティと若干レギュレーションが変わるほか、区分にBAD , TERRIBLE , そしてTRASHが追加されます。<br>
+  <!--その他、特定の数字を引くと特別なレアリティが出現するとかしないとか...！？<br>-->
+  <br>
+
+<table class="Deco_A">
+            <tr>
+                <td class="index">レアリティ</td><td class="index">上位</td><td class="index">EPボーダー</td>
+            </tr>
+            <tr>
+                <td class="RNG_trash">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">TRASH</span>
+                    </div>
+                </td><td>100~99.9%</td><td class="RNG_EPfont RNG_totalEPBorder_trash"></td>
+            </tr>
+            <tr>
+                <td class="RNG_terrible">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">TERRIBLE</span>
+                    </div>
+                </td><td>99.9~99%</td><td class="RNG_EPfont RNG_totalEPBorder_terrible"></td>
+            </tr>
+            <tr>
+                <td class="RNG_bad">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">BAD</span>
+                    </div>
+                </td><td>99~97%</td><td class="RNG_EPfont RNG_totalEPBorder_bad"></td>
+            </tr>
+            <tr>
+                <td class="RNG_common">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">COMMON</span>
+                    </div>
+                </td><td>97~70%</td><td class="RNG_EPfont RNG_totalEPBorder_common"></td>
+            </tr>
+            <tr>
+                <td class="RNG_nice">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">NICE</span>
+                    </div>
+                </td><td>70~50%</td><td class="RNG_EPfont RNG_totalEPBorder_nice"></td>
+            </tr>
+            <tr>
+                <td class="RNG_good">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">GOOD</span>
+                    </div>
+                </td><td>50~30%</td><td class="RNG_EPfont RNG_totalEPBorder_good"></td>
+            </tr>
+            <tr>
+                <td class="RNG_uncommon">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">UNCOMMON</span>
+                    </div>
+                </td><td>30~15%</td><td class="RNG_EPfont RNG_totalEPBorder_uncommon"></td>
+            </tr>
+            <tr>
+                <td class="RNG_rare">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">RARE</span>
+                    </div>
+                </td><td>15~7%</td><td class="RNG_EPfont RNG_totalEPBorder_rare"></td>
+            </tr>
+            <tr>
+                <td class="RNG_great">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">GREAT</span>
+                    </div>
+                </td><td>7~3%</td><td class="RNG_EPfont RNG_totalEPBorder_great"></td>
+            </tr>
+            <tr>
+                <td class="RNG_excellent">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">EXCELLENT</span>
+                    </div>
+                </td><td>3~1%</td><td class="RNG_EPfont RNG_totalEPBorder_excellent"></td>
+            </tr>
+            <tr>
+                <td class="RNG_epic">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">EPIC</span>
+                    </div>
+                </td><td>1~0.3%</td><td class="RNG_EPfont RNG_totalEPBorder_epic"></td>
+            </tr>
+            <tr>
+                <td class="RNG_anomaly">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">ANOMALY</span>
+                    </div>
+                </td><td>0.3~0.06%</td><td class="RNG_EPfont RNG_totalEPBorder_anomaly"></td>
+            </tr>
+            <tr>
+                <td class="RNG_legendary">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">LEGENDARY</span>
+                    </div>
+                </td><td>0.06~0.01%</td><td class="RNG_EPfont RNG_totalEPBorder_legendary"></td>
+            </tr>
+            <tr>
+                <td class="RNG_mythic">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">MYTHIC</span>
+                    </div>
+                </td><td>0.01~0%　(わずか1万通り)</td><td class="RNG_EPfont RNG_totalEPBorder_mythic"></td>
+            </tr>
+</table>
+<br>
+※境界の場合、レアリティはより良い方になります。
+
+<h3>参考</h3>
+・<url name="RNGdle">https://www.rngdle.com/</url><br>
+こちらは1日1回のみロール可能。また乱数の範囲が0~100万となっている。<br>
+(保管庫式RNGdleの方が100倍広い。)
+
+
+
+
+  </div></div>
+
+  <h2>保管庫式RNGdle</h2>
+
+  <!--　以下、デバック用
+  <button id="RNG_BadgeApperanceCalculate">役の成立数を計算する</button>
+  <button id="RNG_BadgeApperanceSave">役の成立数をcsvに保存</button><br>
+  <button id="RNG_ratingCheck">順位を標本調査(大きさ100万)で予想</button>
+  <input id="RNG_ratingCheckBox" placeholder="順位を予想するEP" value="10000"><br>
+  <button id="RNG_top1000RatingInput">トップ1000のデータを作成</button>
+  <button id="RNG_top1000RatingSave">トップ1000のデータをcsvに保存</button><br>
+  <button id="RNG_wholeRatingInput">全体順位のデータを作成</button>
+  <button id="RNG_wholeRatingSave">top 1%,10%,100%をcsvに保存</button>
+  -->
+
+
+
+  <div id="RNG_game">
+
+    <div id="RNG_numberDisplay">
+        <span id="RNG_numberDisplayBack">
+            <input id="RNG_number"  title="ここをクリックすると任意の数字を入力でき、そしてENTERキーでシミュレートできる！"
+                type="text"
+                value=""
+                placeholder="???"
+                min="0"
+                max="100000000"
+            >
+        </span>
+        <select id="RNG_animationSetting" aria-label="抽選演出の有無">
+            <option value="1">ロール演出 : 重め</option>
+            <option value="2">ロール演出 : 軽め</option>
+            <option value="3" selected>ロール演出 : なし</option>
+        </select>
+    </div>
+    <button id="RNG_rollButton">ROLL!</button>
+    <div id="RNG_result">
+      <div id="RNG_EP" class="RNG_EPfont">--<span style="font-size:4rem;">EP</span></div>
+      <div id="RNG_rollRarityResult"></div>
+
+      <div id="RNG_rollBadgeResult">
+        <div id="RNG_theNumberOfEarnedBadges"></div><!--稼いだバッジ数-->
+        <div id="RNG_badgeList">
+            <span style="color:#aaaaaa;">
+            まずはロールして役を成立させよう！<br>
+            君はどこまで高いスコアを出せるかな？
+            </span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+<script src="../../index.js"></script>
+<script src="./index.js"></script>
+
+</body>
+</html>

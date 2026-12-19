@@ -1,0 +1,510 @@
+#RNG_game {
+    width: clamp(600px , 70vw , 1120px);
+    margin: 0px auto;
+    padding: 25px;
+    text-align: center;
+
+    background-color: #eef8ff;
+    border-radius: 10px;
+}
+
+.RNG_EPfont{
+    font-family: Cascadia Mono SemiBold;
+}
+
+#RNG_numberDisplay {
+    width: 480px;
+    height: 140px;
+    margin: 0px auto;
+    margin-bottom: 16px;
+
+    background-color: #54595e;
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align:center;
+
+    position:relative;
+    z-index: 0;
+}
+
+#RNG_numberDisplay::before {
+    content: "";
+
+    inset: 0;
+    transform:translate(0px,10px);
+    height:130px;
+    width:inherit;
+    background-color: #656b71;
+    border-radius: 20px;
+    
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+}
+
+#RNG_numberDisplay::after {
+    content: "";
+
+    width:inherit;
+    height:inherit;
+   
+    background-color: none;
+    border-color: #a5aeb3;
+    border-style: solid;
+    border-width: 4px;
+    border-radius: 24px;
+
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+}
+
+#RNG_animationSetting {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #aaaaaa;
+    border-radius: 4px;
+    border: none;
+    color: #000000;
+    font-size: 0.9rem;
+}
+
+#RNG_number {
+    font-weight: bold;
+    font-size: 6.4rem;
+    text-align: center;
+    font-family: Cascadia Mono SemiBold;
+    background-color: transparent;
+    color:transparent;
+    caret-color: #000000;
+
+    width: 90%;
+    box-sizing: border-box;
+
+    border: none;
+    outline: none;
+    resize: none;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+}
+
+.RNG_number-rarity {
+    background: linear-gradient(
+        var(--rarity-gb-deg),
+        var(--rarity-gb-sta),
+        var(--rarity-gb-end)
+    );
+    border: 4px solid var(--rarity-f);
+    box-shadow: 0 3px 20px color-mix(in srgb, var(--rarity-f) 50%,white);
+
+    border-radius: 14px;
+
+    &:has(.RNG_number-rarityText:focus){
+        background: linear-gradient(
+            90deg,
+            #ffffff,
+            #ffffff
+        );  
+        border: none;
+        box-shadow: none;
+    }
+}
+
+.RNG_number-rarityText {
+    background: linear-gradient(
+        var(--rarity-gt-deg),
+        var(--rarity-gt-sta),
+        var(--rarity-gt-end)
+    );
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    &:focus{
+        background: linear-gradient(
+        90deg,
+        #000000,
+        #000000
+        );
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+    }
+}
+
+
+
+#RNG_rollButton {
+    width: 300px;
+    height: 45px;
+    padding: 5px;
+    text-align: center;
+
+    background-color: #b9e1d6;
+    border-color: #93b3aa;
+    border-width: 2px;
+
+    font-weight: bold;
+    font-size: 3rem;
+    border-radius: 10px;
+}
+
+#RNG_rollButton:disabled {
+    opacity: 0.6;
+}
+
+
+#RNG_EP{
+    font-weight: bold;
+    font-size: 6rem;
+    padding-bottom:1rem;
+}
+
+#RNG_rollRarityResult{
+    display: flex;
+    justify-content:center;
+    gap: 16px;
+}
+
+#RNG_rollBadgeResult{
+    background-color: #ffffff;
+    border-radius: 18px;
+    margin: 10px auto;
+    width: 75%;
+    padding: 10px;
+}
+
+#RNG_theNumberOfEarnedBadges{
+    padding-bottom: 10px;
+}
+
+#RNG_badgeList {
+    display: flex;
+    flex-direction: column;
+    margin: 0px auto;
+    width :95%;
+}
+
+.RNG_badge {
+    background-color: #ffffff;
+    color: #1e293b;
+    font-weight: bold;
+
+    border: 2px solid color-mix(in srgb, var(--rarity-f) 50%,white);
+    border-radius: 15px;
+
+    padding: 4px 12px;
+    margin: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;    
+
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--rarity-f) 50%,white);
+
+    text-align: left;
+}
+
+
+.RNG_badge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+    
+
+.RNG_badge-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.RNG_badge-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+}
+
+td{
+    .RNG_badge-rarity{
+        transform: translateY(2px);
+    }
+}
+
+.RNG_badge-rarity {
+    background: linear-gradient(
+        var(--rarity-gb-deg),
+        var(--rarity-gb-sta),
+        var(--rarity-gb-end)
+    );
+    border: 2px solid var(--rarity-f);
+    border-radius: 7px;
+    padding: 0px 6px;
+}
+
+.RNG_badge-rarityText {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        var(--rarity-gt-deg),
+        var(--rarity-gt-sta),
+        var(--rarity-gt-end)
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.RNG_badge-ep {
+    background-color: #3b3b3b;
+
+    height: 1.8rem;
+    width: 15rem;
+    border-radius: 0.7rem;
+    padding: 0px 6px;
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    margin: 3px 0px;
+}
+
+.RNG_badge-ep::before {
+    content: "";
+    position: absolute;
+    background-color: #727272;
+    height: 1.7rem;
+
+    border-radius: inherit;
+
+    inset: 0;
+    z-index: -1;
+    transform: translate(0px, 0.25rem);
+}
+
+.RNG_badge-epText {
+    text-align: right;
+    color: #ffffff;
+    font-weight: bold;
+    white-space: nowrap;
+    font-size: 1.4rem;
+    transform: translate(0px, 0.25rem);
+}
+
+.RNG_details{
+    text-align: right;
+    font-weight: 500;
+    font-size: 0.8rem;
+    color : #bbbbbb;
+}
+
+.RNG_badge-description {
+    color: #777777;
+    font-size: 1.2rem;
+    font-weight: 500;
+
+    margin-top: 10px;
+}
+
+
+
+
+
+.RNG_none{
+    --rarity-f:#d4d4d4;
+   
+    --rarity-gb-deg:180deg;
+    --rarity-gb-sta:#ffffff;
+    --rarity-gb-end:#ffffff;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#000000;
+    --rarity-gt-end:#000000;
+}
+
+.RNG_trash{
+    --rarity-f:#9c8b28;
+   
+    --rarity-gb-deg:180deg;
+    --rarity-gb-sta:#605710;
+    --rarity-gb-end:#28261a;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#ffe341;
+    --rarity-gt-end:#ffe341;
+}
+
+.RNG_terrible{
+    --rarity-f:#8f92b5;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#c7ccfd;
+    --rarity-gb-end:#c7ccfd;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#353645;
+    --rarity-gt-end:#353645;
+}
+
+.RNG_bad{
+    --rarity-f:#9285a4;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#e5d2ff;
+    --rarity-gb-end:#e5d2ff;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#665c73;
+    --rarity-gt-end:#665c73;
+}
+
+.RNG_common{
+    --rarity-f:#c0c0c0;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#f8f8f8;
+    --rarity-gb-end:#f8f8f8;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#919191;
+    --rarity-gt-end:#919191;
+}
+
+.RNG_nice{
+    --rarity-f:#b9de90;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#f6ffeb;
+    --rarity-gb-end:#f6ffeb;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#8eb169;
+    --rarity-gt-end:#8eb169;
+}
+
+.RNG_good{
+    --rarity-f:#9cd5da;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#effeff;
+    --rarity-gb-end:#effeff;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#6ebabf;
+    --rarity-gt-end:#6ebabf;
+}
+
+.RNG_uncommon{
+    --rarity-f:#8acd99;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#e7fceb;
+    --rarity-gb-end:#e7fceb;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#2c873f;
+    --rarity-gt-end:#2c873f;
+
+}
+
+.RNG_rare{
+    --rarity-f:#8ba2d3;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#e9f0ff;
+    --rarity-gb-end:#e9f0ff;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#4766a9;
+    --rarity-gt-end:#4766a9;
+}
+
+.RNG_great{
+    --rarity-f:#ed9bee;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#fff3ff;
+    --rarity-gb-end:#fff3ff;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#d34dd6;
+    --rarity-gt-end:#d34dd6;
+}
+
+.RNG_excellent{
+    --rarity-f:#e7d48f;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#fffae8;
+    --rarity-gb-end:#fffae8;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#d2aa1c;
+    --rarity-gt-end:#d2aa1c;
+}
+
+.RNG_epic{
+    --rarity-f:#c287ea;
+   
+    --rarity-gb-deg:90deg;
+    --rarity-gb-sta:#f4e5ff;
+    --rarity-gb-end:#f6e8ff;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#9528de;
+    --rarity-gt-end:#2918df;
+}
+
+.RNG_anomaly{
+    --rarity-f:#f4aa80;
+   
+    --rarity-gb-deg:180deg;
+    --rarity-gb-sta:#ffeacd;
+    --rarity-gb-end:#ffcab7;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#ee821e;
+    --rarity-gt-end:#e33434;
+}
+
+.RNG_legendary{
+    --rarity-f:#c9b837;
+   
+    --rarity-gb-deg:175deg;
+    --rarity-gb-sta:#fff0a7;
+    --rarity-gb-end:#e6d087;
+    
+    --rarity-gt-deg:270deg;
+    --rarity-gt-sta:#a39531;
+    --rarity-gt-end:#807b51;
+}
+
+.RNG_mythic{
+    --rarity-f:#8d2075;
+   
+    --rarity-gb-deg:270deg;
+    --rarity-gb-sta:#805683;
+    --rarity-gb-end:#c25b5b;
+    
+    --rarity-gt-deg:270deg;
+    --rarity-gt-sta:#ffffff;
+    --rarity-gt-end:#ffffff;
+}
