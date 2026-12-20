@@ -11,6 +11,6 @@ const li_links_template=[
 ];
 
 document.getElementById("linksHeader").innerHTML=
-    linksTable("テンプレート",li_links_template,`
+    linksTable("ショートムービー",li_links_template,`
         ショートムービーを集めたリンク集です。
     `);

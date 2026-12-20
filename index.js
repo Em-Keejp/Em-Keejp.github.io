@@ -247,7 +247,7 @@ const li_notification=[
 //表データ(保管庫Games)
 const li_storagegames=[
     createTopics("storagegame","保管庫MiniGames","-Storage Games/MiniGames/index.html"),
-    createTopics("storagegame","保管庫BigGames","-Storage Games/BigGames/index.html"),
+    createTopics("links","保管庫BigGames","-Links/BigGames/index.html"),
 ];
 
         
