@@ -1003,7 +1003,7 @@ async function rating(EP){
     const band = rankBands.find(item => target >= item.minEP) || rankBands[rankBands.length - 1];
     const fraction = countAtLeast(band.group, target) / band.group.length;
     let rating = Math.round(band.firstRank + fraction * (band.lastRank - band.firstRank));
-    if(EP==trashestEP){
+    if(EP<=trashestEP){
         rating=100000001;
     }else{
         rating=Math.min(rating,100000000)
