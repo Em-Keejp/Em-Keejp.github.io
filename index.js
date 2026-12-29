@@ -635,23 +635,35 @@ const topicHeader = document.getElementById("topicHeader");
     });
 
     //userタグ自動変換機構
-    document.querySelectorAll("user").forEach(user=>{
-        const userName = user.textContent;
-        let preName = `@`+userName;
-        if(user.getAttribute("name")){
-            preName = user.getAttribute("name");
-        }
-        user.innerHTML=`<a href="https://scratch.mit.edu/users/${userName}/" target="_blank" rel="noopener noreferrer">${preName}</a>`
-    });
+    userTagConvert();
+    function userTagConvert(){
+        document.querySelectorAll("user").forEach(user=>{
+            if(!user.classList.contains("userAdded")){
+                const userName = user.textContent;
+                let preName = `@`+userName;
+                if(user.getAttribute("name")){
+                    preName = user.getAttribute("name");
+                }
+                user.innerHTML=`<a href="https://scratch.mit.edu/users/${userName}/" target="_blank" rel="noopener noreferrer">${preName}</a>`
+                user.classList.add("userAdded");
+            }
+        });
+    }
 
     //リンク自動生成機構
-    document.querySelectorAll("url").forEach(url=>{
-        let preName = url.textContent;
-        if(url.getAttribute("name")){
-            preName = url.getAttribute("name");
-        }
-        url.innerHTML=`<a href="${url.textContent}" target="_blank" rel="noopener noreferrer">${preName}</a>`
-    });
+    urlTagConvert();
+    function urlTagConvert(){
+        document.querySelectorAll("url").forEach(url=>{
+            if(!url.classList.contains("urlAdded")){
+                let preName = url.textContent;
+                if(url.getAttribute("name")){
+                    preName = url.getAttribute("name");
+                }
+                url.innerHTML=`<a href="${url.textContent}" target="_blank" rel="noopener noreferrer">${preName}</a>`
+                url.classList.add("urlAdded");
+            }
+        });
+    }
 
     //全ボタンの共通動作(効果音)
     document.querySelectorAll("button").forEach(button => {

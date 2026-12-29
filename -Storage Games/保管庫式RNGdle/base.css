@@ -8,6 +8,387 @@
     border-radius: 10px;
 }
 
+.RNG_tabs {
+    display: flex;
+    gap: 2px;
+    margin: -25px -25px 24px;
+    border-bottom: 2px solid #b9cbd5;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+}
+
+.RNG_tab {
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 8px 8px 0 0;
+    background: #d9e7ef;
+    color: #42515a;
+    font-weight: bold;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.RNG_tab.is-active {
+    background: #b9e1d6;
+    color: #1f3932;
+    box-shadow: inset 0 -3px #6da994;
+}
+
+.RNG_tabPanel[hidden] {
+    display: none;
+}
+
+.RNG_collectionHeader {
+    display: flex;
+    justify-content: center;
+    align-items:baseline;
+    padding-bottom: 16px;
+    font-size: 3rem;
+}
+
+.RNG_collectionHeader h3 {
+    margin: 0 0 12px;
+}
+
+#RNG_collectionProgress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    color: #53636d;
+    font-weight: bold;
+    text-align: center;
+}
+
+.RNG_collectionList {
+    display: flex;
+    flex-direction: column;
+    margin: 0px auto;
+    width :95%;
+}
+
+.RNG_collectionTabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0 14px;
+}
+
+.RNG_collectionTab {
+    padding: 6px 16px;
+    border: 1px solid #9bb2bd;
+    border-radius: 6px;
+    background: #d9e7ef;
+    color: #42515a;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.RNG_collectionTab.is-active {
+    background: #b9e1d6;
+    color: #1f3932;
+    box-shadow: inset 0 -3px #6da994;
+}
+
+.RNG_standardDisplayControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 0 0 12px;
+}
+
+.RNG_standardDisplayControls[hidden] {
+    display: none;
+}
+
+.RNG_standardDisplayControls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #42515a;
+    font-weight: bold;
+}
+
+.RNG_standardDisplayControls select {
+    padding: 4px 8px;
+    border: 1px solid #9bb2bd;
+    border-radius: 5px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.RNG_sortDirectionButton {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #9bb2bd;
+    border-radius: 5px;
+    background: #fff;
+    color: #42515a;
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.RNG_sortDirectionButton:focus-visible {
+    outline: 3px solid #426b8a;
+    outline-offset: 2px;
+}
+
+.RNG_collectionBadge {
+    margin: 0;
+}
+
+.RNG_collectionTileMap {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+}
+
+.RNG_collectionTile {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 62px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    overflow: hidden;
+    border: 3px solid var(--rarity-f);
+    border-radius: 7px;
+    background: linear-gradient(
+        var(--rarity-gb-deg),
+        var(--rarity-gb-sta),
+        var(--rarity-gb-end)
+    );
+    color: #24313a;
+}
+
+.RNG_collectionTile.has-new::after {
+    content: "NEW!";
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    padding: 1px 3px;
+    border-radius: 3px;
+    background: #e00000;
+    color: #fff;
+    font-size: 0.55rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.RNG_collectionTile.RNG_locked {
+    border-color: color-mix(in srgb, var(--rarity-f) 40%, #bac4ca);
+    background: #7c7f81;
+    color: #949798;
+}
+
+.RNG_collectionTileId {
+    font-family: Cascadia Mono SemiBold, monospace;
+    font-weight: bold;
+}
+
+.RNG_collectionTileRank {
+    position: absolute;
+    bottom: 2px;
+    left: 4px;
+    z-index: 1;
+    padding: 0 2px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.RNG_collectionTileMap .RNG_badge-rankIndicator {
+    font-size: 0.8rem;
+    transform: translate(0px, 0px);
+}
+
+.RNG_collectionTile:not(.RNG_locked) .RNG_collectionTileId,
+.RNG_collectionTile:not(.RNG_locked) .RNG_collectionTileName {
+    background: linear-gradient(
+        var(--rarity-gt-deg),
+        var(--rarity-gt-sta),
+        var(--rarity-gt-end)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.RNG_collectionTileName {
+    width: 100%;
+    padding: 0 3px;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+@media (max-width: 680px) {
+    .RNG_collectionTileMap {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .RNG_collectionTile {
+        min-height: 52px;
+    }
+}
+
+.RNG_collectionGroup + .RNG_collectionGroup {
+    margin-top: 4px;
+}
+
+.RNG_collectionGroupTitle {
+    display: grid;
+    grid-template-columns: 24px repeat(3, 10rem) minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    border-color: color-mix(in srgb, var(--rarity-f) 55%, #a8a8a8);
+    border-width: 2px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--rarity-f) 5%, #ffffff);
+    text-align: left;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.RNG_collectionGroupRarity {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.RNG_collectionGroupTitle .RNG_badge-rarity {
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.RNG_collectionGroupArrow {
+    justify-self: center;
+}
+
+.RNG_collectionGroupCount {
+    min-width: 0;
+    text-align: center;
+}
+
+.RNG_collectionGroupTitle .RNG_newIndicator {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.RNG_collectionGroupTitle .RNG_newIndicator.is-empty {
+    visibility: hidden;
+}
+
+.RNG_collectionComplete {
+    grid-column: 6;
+    justify-self: end;
+    color: #c62828;
+    font-size: 0.9em;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.RNG_collectionComplete.is-hidden {
+    visibility: hidden;
+}
+
+.RNG_collectionGroupTitle:focus-visible {
+    outline: 3px solid #426b8a;
+    outline-offset: 2px;
+}
+
+@media (max-width: 1120px) {
+    .RNG_collectionGroupTitle {
+        grid-template-columns: 18px repeat(3, 8rem) minmax(0, 1fr) max-content;
+        gap: 5px;
+        padding-inline: 6px;
+    }
+}
+
+@media (max-width: 680px) {
+    .RNG_collectionGroupTitle {
+        grid-template-columns: 18px repeat(3, minmax(0, 1fr)) minmax(0, 1fr) max-content;
+    }
+
+    .RNG_collectionGroupTitle .RNG_badge-rarityText {
+        font-size: 0.9rem;
+    }
+}
+
+.RNG_collectionBadge.is-locked {
+    background: #e5ebef;
+    border-color: color-mix(in srgb, var(--rarity-f) 40%, #c5d6df);
+    box-shadow: none;
+    color: #68747a;
+    cursor: default;
+}
+
+.RNG_collectionBadge.is-locked .RNG_badge-description {
+    color: #68747a;
+}
+
+@media (max-width: 680px) {
+    .RNG_collectionBadge {
+        flex-direction: column;
+    }
+
+    .RNG_collectionBadge .RNG_badge-right {
+        width: 100%;
+    }
+}
+
+.RNG_collectionMeta {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #596b75;
+}
+
+.RNG_collectionEmpty {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+@media (max-width: 680px) {
+    #RNG_game {
+        width: auto;
+        padding: 16px;
+    }
+
+    .RNG_tab {
+        padding: 10px 6px;
+    }
+
+    .RNG_tabs {
+        margin: -16px -16px 24px;
+    }
+}
+
 .RNG_EPfont{
     font-family: Cascadia Mono SemiBold;
 }
@@ -186,6 +567,11 @@
 }
 
 #RNG_theNumberOfEarnedBadges{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
     padding-bottom: 10px;
 }
 
@@ -207,12 +593,32 @@
     padding: 4px 12px;
     margin: 6px 0;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 10px;    
 
     box-shadow: 0 3px 10px color-mix(in srgb, var(--rarity-f) 50%,white);
 
     text-align: left;
+    cursor: pointer;
+}
+
+.RNG_badge:focus-visible {
+    outline: 3px solid #426b8a;
+    outline-offset: 2px;
+}
+
+.RNG_badge-expandedDetails {
+    width: 100%;
+    min-height: 5rem;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--rarity-f) 45%, #c5d0d5);
+}
+
+.RNG_badge-expandedDetails[hidden] {
+    display: none;
 }
 
 
@@ -221,6 +627,19 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+}
+
+.RNG_badge-left {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.RNG_badge-right {
+    flex: 0 1 15rem;
+    width: 15rem;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
     
 
@@ -232,7 +651,7 @@
 }
 
 .RNG_badge-name {
-    font-size: 18px;
+    font-size: 1.8rem;
     font-weight: bold;
     color: #000000;
 }
@@ -274,17 +693,62 @@ td{
     font-weight: bold;
 }
 
+.RNG_raritycolor {
+    background: linear-gradient(
+        var(--rarity-gt-deg),
+        var(--rarity-gt-sta),
+        var(--rarity-gt-end)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.RNG_badge-rankIndicator {
+    background: linear-gradient(
+        var(--rarity-gt-deg),
+        var(--rarity-gt-sta),
+        var(--rarity-gt-end)
+    );
+    font-size:1.2rem;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    /*font-family: "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "筑紫A丸ゴシック", "メイリオ", sans-serif;*/
+    font-weight: 700;
+    transform: translate(0px, -1px);
+}
+
+.RNG_badge-rankIndicatorWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.3em;
+    border: none;
+    border-radius: 1rem;
+    background: linear-gradient(
+        var(--rarity-gb-deg),
+        var(--rarity-gb-sta),
+        var(--rarity-gb-end)
+    );
+}
+
 .RNG_badge-ep {
     background-color: #3b3b3b;
 
     height: 1.8rem;
-    width: 15rem;
+    width: min(15rem, 100%);
+    box-sizing: border-box;
     border-radius: 0.7rem;
     padding: 0px 6px;
     position: relative;
     isolation: isolate;
     z-index: 0;
     margin: 3px 0px;
+}
+
+.RNG_collectionBadge.is-locked .RNG_badge-ep {
+    background-color: #858b90;
 }
 
 .RNG_badge-ep::before {
@@ -300,13 +764,21 @@ td{
     transform: translate(0px, 0.25rem);
 }
 
+.RNG_collectionBadge.is-locked .RNG_badge-ep::before {
+    background-color: #b6bdc2;
+}
+
 .RNG_badge-epText {
     text-align: right;
     color: #ffffff;
     font-weight: bold;
     white-space: nowrap;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     transform: translate(0px, 0.25rem);
+}
+
+.RNG_collectionBadge.is-locked .RNG_badge-epText{
+    color: #ececec;
 }
 
 .RNG_details{
@@ -322,6 +794,150 @@ td{
     font-weight: 500;
 
     margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.RNG_badge-memo {
+    color: #777777;
+    font-size: 1rem;
+    font-weight: 500;
+    padding-bottom: 6px;
+}
+
+.RNG_badge-rank {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1px 10px;
+    margin-top: 10px;
+}
+
+.RNG_badge-rankLabel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #222;
+    font-weight: bold;
+}
+
+.RNG_badge-rankBreak {
+    flex-basis: 100%;
+    height: 0;
+}
+
+.RNG_badge-rankTrack {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(10rem, 45vw);
+    height: 1.6rem;
+    overflow: hidden;
+    border: 1px solid var(--rarity-f);
+    border-radius: 999px;
+    --rank-track-bg: var(--rarity-gb-sta);
+    background: linear-gradient(var(--rarity-gb-deg), var(--rarity-gb-sta), var(--rarity-gb-end));
+    vertical-align: middle;
+}
+
+.RNG_badge-rankProgress {
+    position: absolute;
+    inset: 0 auto 0 0;
+    height: 100%;
+    border-radius: 0;
+    background: linear-gradient(var(--rarity-gt-deg), var(--rarity-gt-sta), var(--rarity-gt-end));
+    transition: width 180ms ease;
+}
+
+.RNG_badge-rankText {
+    color: #52616a;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.RNG_badge-rankTrack .RNG_badge-rankText {
+    position: relative;
+    z-index: 1;
+    padding: 0 4px;
+    color: var(--rarity-gt-sta);
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    -webkit-text-stroke: 2px var(--rank-track-bg);
+    paint-order: stroke fill;
+    transform: translateY(-1px);
+}
+
+.RNG_badge-earnCount{
+    color: #777777;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.RNG_newTag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #f00;
+    border-radius: 4px;
+
+    padding: 2px 6px;
+    margin: 0px 4px;
+
+    box-shadow: 0 1px 5px #000000;
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+.RNG_newIndicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 4px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.RNG_newIndicator .RNG_newTag {
+    margin: 0;
+}
+
+.RNG_newTagCount {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-family:sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color:#000000;
+    line-height: 1;
+}
+
+.RNG_yetTag {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.2;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #00f;
+    border-radius: 4px;
+
+    padding: 2px 6px;
+    margin: 0px 4px;
+
+    box-shadow: 0 1px 5px #000000;
+
+    text-align: center;
+    align-items: center;
 }
 
 
@@ -338,6 +954,18 @@ td{
     --rarity-gt-deg:90deg;
     --rarity-gt-sta:#000000;
     --rarity-gt-end:#000000;
+}
+
+.RNG_trashest{
+    --rarity-f:#585332;
+   
+    --rarity-gb-deg:180deg;
+    --rarity-gb-sta:#434023;
+    --rarity-gb-end:#28261a;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#c1b25a;
+    --rarity-gt-end:#998d47;
 }
 
 .RNG_trash{
@@ -507,4 +1135,16 @@ td{
     --rarity-gt-deg:270deg;
     --rarity-gt-sta:#ffffff;
     --rarity-gt-end:#ffffff;
+}
+
+.RNG_exact{
+    --rarity-f:#82cff6;
+   
+    --rarity-gb-deg:180deg;
+    --rarity-gb-sta:#84e8b6;
+    --rarity-gb-end:#ed67ed;
+    
+    --rarity-gt-deg:90deg;
+    --rarity-gt-sta:#ffffff;
+    --rarity-gt-end:#f9faff;
 }

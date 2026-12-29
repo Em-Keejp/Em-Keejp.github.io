@@ -201,6 +201,14 @@ const li_allPerfectHistory=[
     createAllPerfectHistoryList(20261215,"Hard  ",16,"ミューテーション"),
     createAllPerfectHistoryList(20261216,"Hard  ",18,"Hello Builder"),
     createAllPerfectHistoryList(20261216,"Hard  ",18,"レグルス (REMIX)","ここに来てHARDがAPラッシュ！　「うれしい」な！"),
+    createAllPerfectHistoryList(20261221,"Easy  ",7 ,"アストロノーツ","なんと前回APから5日間も空いてしまった..."),
+    createAllPerfectHistoryList(20261223,"Hard  ",18,"ONESELF"),
+    createAllPerfectHistoryList(20261225,"Easy  ",6 ,"ドゥーマー"),
+    createAllPerfectHistoryList(20261226,"Hard  ",18,"Calc."),
+    createAllPerfectHistoryList(20261227,"Easy  ",8 ,"アンノウン・マザーグース"),
+    createAllPerfectHistoryList(20261228,"Normal",14,"アディショナルメモリー"),
+    createAllPerfectHistoryList(20261229,"Normal",13,"アンハッピーリフレイン"),
+    createAllPerfectHistoryList(20261227,"Easy  ",6 ,"ミューテーション","中盤くらいに終点フリックがあったかと思えば、ラストに演出だけのトレースガイドまで...　最近Easy譜面も表現が多彩になったような気がする。"),
                     ];
 
 

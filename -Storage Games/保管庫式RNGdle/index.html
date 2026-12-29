@@ -30,8 +30,8 @@
   たまにとんでもない得点の役が成立するかも...？　<lo>(つまり役満...？)</lo>
 </script>
 
-      <h3>役について</h3>
-        ほぼ確実に成立するような役から、滅多に成立しないようなものまで、その種類はなんと250以上！<br>
+    <h3>役について</h3>
+        ほぼ確実に成立するような役から、滅多に成立しないようなものまで、その種類はなんと300以上！<br>
         最高レアリティのMYTHICはなんと成り立つパターンが1000種類以下なので、本当に超激レア。出会えたら冗談抜きですごい！<br>
         君はコンプリート出来るかな？　ここだけのオリジナルの役もあれば、他サイトに導入されている物の逆輸入もあります。<br>
         ちなみにプロセカが元ネタの役も少し混じってる。出会えたらラッキー！<br>
@@ -119,15 +119,22 @@
                     </div>
                 </td><td>0.001~0%</td><td class="RNG_EPfont">10,000,001 ~ 10,000,000,100</td>
             </tr>
+            <tr>
+                <td class="RNG_exact">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">EXACT</span>
+                    </div>
+                </td><td>特定の1種類の数字を引くと出現</td><td class="RNG_EPfont">10,000,000,100</td>
+            </tr>
 </table>
 <br>
-※境界の場合、レアリティはより低い方になります。
-
-
+※境界の場合、レアリティはより低い方になります。(EXACTを除く。)<br>
+<br>
 <h3>数字のレアリティについて</h3>
   1回rollすると、ランダムに数字が決まり、それに付いた役の数やレア度に応じて合計EPが決まります。<br>
   合計EPに応じて順位付けがなされ、その順位によってレアリティが決まります。なお順位付けはまともにやると多分サイトがもたないのでアバウトにやっています。<br>
   役のレアリティと若干レギュレーションが変わるほか、区分にBAD , TERRIBLE , そしてTRASHが追加されます。<br>
+  <lo>(実は、TRASHの下にもう1つ低いレアリティが存在するらしい...!?)</lo><br>
   <!--その他、特定の数字を引くと特別なレアリティが出現するとかしないとか...！？<br>-->
   <br>
 
@@ -217,26 +224,126 @@
                     <div class="RNG_badge-rarity">
                         <span class="RNG_badge-rarityText">ANOMALY</span>
                     </div>
-                </td><td>0.3~0.06%</td><td class="RNG_EPfont RNG_totalEPBorder_anomaly"></td>
+                </td><td>0.3~0.06%　<lo>(300,000~60,001位)</lo></td><td class="RNG_EPfont RNG_totalEPBorder_anomaly"></td>
             </tr>
             <tr>
                 <td class="RNG_legendary">
                     <div class="RNG_badge-rarity">
                         <span class="RNG_badge-rarityText">LEGENDARY</span>
                     </div>
-                </td><td>0.06~0.01%</td><td class="RNG_EPfont RNG_totalEPBorder_legendary"></td>
+                </td><td>0.06~0.01%　<lo>(60,000~10,001位)</lo></td><td class="RNG_EPfont RNG_totalEPBorder_legendary"></td>
             </tr>
             <tr>
                 <td class="RNG_mythic">
                     <div class="RNG_badge-rarity">
                         <span class="RNG_badge-rarityText">MYTHIC</span>
                     </div>
-                </td><td>0.01~0%　(わずか1万通り)</td><td class="RNG_EPfont RNG_totalEPBorder_mythic"></td>
+                </td><td>0.01~0%　<lo>(10,000~1位)</lo></td><td class="RNG_EPfont RNG_totalEPBorder_mythic"></td>
             </tr>
 </table>
 <br>
-※境界の場合、レアリティはより良い方になります。
-
+※境界の場合、レアリティはより良い方になります。<br>
+<br>
+<h3>バッジランクについて</h3>
+ロールして役を成立させると、バッジランクというものを上げることができます。<br>
+バッジランクというのは役リストのレアリティの右に表示される「★~~」のような表記のことで、0~100まであります。<br>
+バッジランクは各役ごとに独立しており、ランクを1つ上げるには、同じ役を何度もロールして特定回数成立させる必要があります。<br>
+なお、先ほど説明した「★~~」という表記は、厳密にはバッジランクの「レベル」であり、この「レベル」に応じて「ランク」が決まります。<br>
+ランクは今までのように common , nice , good , uncommon... といった感じで区分分けされており、具体的には以下のようになっています。<br>
+<br>
+<table class="Deco_A">
+            <tr>
+                <td class="index">ランク</td><td class="index">レベル</td>
+            </tr>
+            <tr>
+                <td class="RNG_none">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">NONE</span>
+                    </div>
+                </td><td>0<lo>(まだ一度も成立していない。)</lo></td>
+            </tr>
+            <tr>
+                <td class="RNG_common">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">COMMON</span>
+                    </div>
+                </td><td>1~5</td>
+            </tr>
+            <tr>
+                <td class="RNG_nice">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">NICE</span>
+                    </div>
+                </td><td>6~10</td>
+            </tr>
+            <tr>
+                <td class="RNG_good">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">GOOD</span>
+                    </div>
+                </td><td>11~15</td>
+            </tr>
+            <tr>
+                <td class="RNG_uncommon">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">UNCOMMON</span>
+                    </div>
+                </td><td>16~20</td>
+            </tr>
+            <tr>
+                <td class="RNG_rare">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">RARE</span>
+                    </div>
+                </td><td>21~25</td>
+            </tr>
+            <tr>
+                <td class="RNG_great">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">GREAT</span>
+                    </div>
+                </td><td>26~30</td>
+            </tr>
+            <tr>
+                <td class="RNG_excellent">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">EXCELLENT</span>
+                    </div>
+                </td><td>31~35</td>
+            </tr>
+            <tr>
+                <td class="RNG_epic">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">EPIC</span>
+                    </div>
+                </td><td>36~45</td>
+            </tr>
+            <tr>
+                <td class="RNG_anomaly">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">ANOMALY</span>
+                    </div>
+                </td><td>46~60</td>
+            </tr>
+            <tr>
+                <td class="RNG_legendary">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">LEGENDARY</span>
+                    </div>
+                </td><td>61~80</td>
+            </tr>
+            <tr>
+                <td class="RNG_mythic">
+                    <div class="RNG_badge-rarity">
+                        <span class="RNG_badge-rarityText">MYTHIC</span>
+                    </div>
+                </td><td>81~100</td>
+            </tr>
+</table>
+<br>
+※EPICランクからはバッジランクの育成が一気に難しくなります。<br>
+※次のレベルまでに必要な成立回数はここには書いていません。是非頑張ってレベル上げしてみてください。<br>
+<br>
 <h3>参考</h3>
 ・<url name="RNGdle">https://www.rngdle.com/</url><br>
 こちらは1日1回のみロール可能。また乱数の範囲が0~100万となっている。<br>
@@ -257,21 +364,28 @@
   <button id="RNG_top1000RatingInput">トップ1000のデータを作成</button>
   <button id="RNG_top1000RatingSave">トップ1000のデータをcsvに保存</button><br>
   <button id="RNG_wholeRatingInput">全体順位のデータを作成</button>
-  <button id="RNG_wholeRatingSave">top 1%,10%,100%をcsvに保存</button>
+  <button id="RNG_wholeRatingSave">top 1%,10%,100%をcsvに保存</button><br>
+  最下位 28058857　など
+  最下位に近い奴　26604136　など
   -->
 
 
 
   <div id="RNG_game">
 
+    <nav class="RNG_tabs" aria-label="ゲームメニュー">
+      <button class="RNG_tab is-active" type="button" aria-current="page" data-tab="roll">ロールする</button>
+      <button class="RNG_tab" type="button" data-tab="collection">役図鑑</button>
+      <button class="RNG_tab" type="button" data-tab="history">今までの記録</button>
+    </nav>
+
+    <section class="RNG_tabPanel is-active" data-panel="roll">
     <div id="RNG_numberDisplay">
         <span id="RNG_numberDisplayBack">
             <input id="RNG_number"  title="ここをクリックすると任意の数字を入力でき、そしてENTERキーでシミュレートできる！"
                 type="text"
                 value=""
                 placeholder="???"
-                min="0"
-                max="100000000"
             >
         </span>
         <select id="RNG_animationSetting" aria-label="抽選演出の有無">
@@ -296,12 +410,52 @@
       </div>
 
     </div>
+    </section>
+
+    <section class="RNG_tabPanel" data-panel="collection" hidden>
+      <div class="RNG_collectionHeader">
+        <p id="RNG_collectionProgress" aria-live="polite"></p>
+      </div>
+
+      <nav class="RNG_collectionTabs" aria-label="図鑑の並び順">
+        <button class="RNG_collectionTab is-active" type="button" aria-pressed="true" data-collection-view="rarity">レア度別</button>
+        <button class="RNG_collectionTab" type="button" aria-pressed="false" data-collection-view="standard">スタンダード</button>
+      </nav>
+
+      <div id="RNG_standardDisplayControls" class="RNG_standardDisplayControls" hidden>
+        <label>表示形式
+          <select id="RNG_collectionDisplayFormat">
+            <option value="list">リスト</option>
+            <option value="tilemap">タイルマップ</option>
+          </select>
+        </label>
+        <label>並び替え
+          <select id="RNG_collectionSortBy">
+            <option value="id">ID順</option>
+            <option value="ep">EP順</option>
+            <option value="earned">成立数順</option>
+            <option value="name">名前順</option>
+          </select>
+        </label>
+        <button id="RNG_collectionSortDirection" class="RNG_sortDirectionButton" type="button" aria-label="昇順" title="昇順">
+          <span aria-hidden="true">▲</span>
+        </button>
+      </div>
+
+      <div id="RNG_collectionList" class="RNG_collectionList"></div>
+    </section>
+
+    <section class="RNG_tabPanel" data-panel="history" hidden>
+      <p>今までの記録タブは準備中です。</p>
+      <button id="RNG_historyResetButton" type="button">バルス！ <lo>(記録リセット)</lo></button>
+    </section>
 
   </div>
 
-
-<script src="../../index.js"></script>
+<script src="./analyze.js"></script>
 <script src="./index.js"></script>
+<script src="../../index.js"></script>
+
 
 </body>
 </html>
