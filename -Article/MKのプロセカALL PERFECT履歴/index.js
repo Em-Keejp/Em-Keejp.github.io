@@ -210,6 +210,7 @@ const li_allPerfectHistory=[
     createAllPerfectHistoryList(20261229,"Normal",13,"アンハッピーリフレイン"),
     createAllPerfectHistoryList(20261229,"Easy  ",6 ,"ミューテーション","中盤くらいに終点フリックがあったかと思えば、ラストに演出だけのトレースガイドまで...　最近Easy譜面も表現が多彩になったような気がする。"),
     createAllPerfectHistoryList(20261230,"Hard  ",17,"再会"),
+    createAllPerfectHistoryList(20270102,"Expert",25,"FUN!!","新年初にして、ついにExpert8曲目、さらにLv25初のAP!　やったぜー！"),
                     ];
 
 
